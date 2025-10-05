@@ -1,0 +1,176 @@
+-- =====================================================
+-- SEED DATA (Development/Testing)
+-- =====================================================
+
+-- Note: Replace UUIDs with actual auth.users IDs from your Supabase Auth
+
+-- =====================================================
+-- Sample Profiles (assumes auth users exist)
+-- =====================================================
+-- INSERT INTO public.profiles (id, email, first_name, last_name, phone, role, is_age_verified)
+-- VALUES
+--   ('user-uuid-1', 'vendor@example.com', 'John', 'Vendor', '+1-555-0001', 'vendor', true),
+--   ('user-uuid-2', 'customer@example.com', 'Jane', 'Customer', '+1-555-0002', 'customer', true),
+--   ('user-uuid-3', 'courier@example.com', 'Mike', 'Driver', '+1-555-0003', 'courier', true);
+
+-- =====================================================
+-- Sample Vendor
+-- =====================================================
+-- INSERT INTO public.vendors (id, user_id, business_name, license_number, address, city, state, zip_code, phone, email, description)
+-- VALUES (
+--   'vendor-uuid-1',
+--   'user-uuid-1',
+--   'Green Dreams Dispensary',
+--   'CA-DCC-12345',
+--   '123 Cannabis Street',
+--   'San Francisco',
+--   'CA',
+--   '94102',
+--   '+1-415-555-0001',
+--   'info@greendreams.com',
+--   'Premium cannabis products with fast delivery in San Francisco'
+-- );
+
+-- =====================================================
+-- Sample Products
+-- =====================================================
+-- INSERT INTO public.products (
+--   vendor_id, name, description, category, strain_type,
+--   thc_content, cbd_content, price, stock_quantity, is_active, is_featured
+-- ) VALUES
+-- (
+--   'vendor-uuid-1',
+--   'Blue Dream',
+--   'A balanced hybrid strain known for its sweet berry aroma and cerebral, full-body effects.',
+--   'flower',
+--   'hybrid',
+--   18.5,
+--   0.2,
+--   45.00,
+--   50,
+--   true,
+--   true
+-- ),
+-- (
+--   'vendor-uuid-1',
+--   'Sour Diesel Vape',
+--   'Energizing sativa vape cartridge with diesel and citrus flavors.',
+--   'vapes',
+--   'sativa',
+--   85.0,
+--   0.5,
+--   55.00,
+--   30,
+--   true,
+--   true
+-- ),
+-- (
+--   'vendor-uuid-1',
+--   'THC Gummies - Mixed Fruit',
+--   'Delicious fruit-flavored gummies, 10mg THC each, 10 pieces per pack.',
+--   'edibles',
+--   null,
+--   100,
+--   0,
+--   40.00,
+--   100,
+--   true,
+--   false
+-- ),
+-- (
+--   'vendor-uuid-1',
+--   'OG Kush',
+--   'Classic indica-dominant strain with earthy, pine, and woody flavors.',
+--   'flower',
+--   'indica',
+--   22.0,
+--   0.3,
+--   50.00,
+--   35,
+--   true,
+--   true
+-- ),
+-- (
+--   'vendor-uuid-1',
+--   'CBD Pain Relief Cream',
+--   'Topical cream infused with 500mg CBD for targeted pain relief.',
+--   'topicals',
+--   null,
+--   0,
+--   500,
+--   35.00,
+--   25,
+--   true,
+--   false
+-- );
+
+-- =====================================================
+-- Sample Product Variants
+-- =====================================================
+-- INSERT INTO public.product_variants (product_id, name, price, stock, weight_grams)
+-- SELECT
+--   id,
+--   '1g',
+--   45.00,
+--   20,
+--   1.0
+-- FROM public.products WHERE name = 'Blue Dream'
+-- UNION ALL
+-- SELECT
+--   id,
+--   '3.5g',
+--   120.00,
+--   15,
+--   3.5
+-- FROM public.products WHERE name = 'Blue Dream'
+-- UNION ALL
+-- SELECT
+--   id,
+--   '7g',
+--   220.00,
+--   10,
+--   7.0
+-- FROM public.products WHERE name = 'Blue Dream';
+
+-- =====================================================
+-- Sample Promo Codes
+-- =====================================================
+-- INSERT INTO public.promo_codes (
+--   vendor_id, code, description, discount_type, discount_value,
+--   min_order_amount, usage_limit, valid_until
+-- ) VALUES
+-- (
+--   'vendor-uuid-1',
+--   'WELCOME20',
+--   'Welcome discount for new customers',
+--   'percentage',
+--   20,
+--   30.00,
+--   100,
+--   NOW() + INTERVAL '30 days'
+-- ),
+-- (
+--   'vendor-uuid-1',
+--   'SAVE10',
+--   '$10 off orders over $50',
+--   'fixed_amount',
+--   10,
+--   50.00,
+--   null,
+--   NOW() + INTERVAL '90 days'
+-- );
+
+-- =====================================================
+-- Grant permissions to authenticated users
+-- =====================================================
+GRANT USAGE ON SCHEMA public TO authenticated;
+GRANT ALL ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+GRANT ALL ON ALL FUNCTIONS IN SCHEMA public TO authenticated;
+
+-- Grant permissions to anon users (read-only for public data)
+GRANT USAGE ON SCHEMA public TO anon;
+GRANT SELECT ON public.vendors TO anon;
+GRANT SELECT ON public.products TO anon;
+GRANT SELECT ON public.product_variants TO anon;
+GRANT SELECT ON public.reviews TO anon;

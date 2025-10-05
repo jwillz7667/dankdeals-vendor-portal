@@ -1,0 +1,15 @@
+# https://www.robotstxt.org/robotstxt.html
+
+# Disallow all robots (vendor portal should not be indexed)
+User-agent: *
+Disallow: /
+
+# Explicitly disallow sensitive paths
+Disallow: /dashboard
+Disallow: /orders
+Disallow: /products
+Disallow: /analytics
+Disallow: /settings
+
+# Allow only login page (for password reset links etc)
+Allow: /login
